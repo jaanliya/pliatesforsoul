@@ -1,0 +1,1456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pilates for Soul</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;0,900;1,400;1,700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --sage: #6F7F5F;
+    --sage-dark: #5a6a4c;
+    --sage-light: #8a9b7a;
+    --gold: #B38B59;
+    --gold-light: #c9a070;
+    --ivory: #F8F6F1;
+    --ivory-dark: #ede9e0;
+    --charcoal: #1E1E1E;
+    --charcoal-light: #3a3a3a;
+    --white: #ffffff;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Jost', sans-serif;
+    background: var(--ivory);
+    color: var(--charcoal);
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* Custom Cursor */
+  .cursor {
+    width: 8px; height: 8px;
+    background: var(--gold);
+    border-radius: 50%;
+    position: fixed;
+    top: 0; left: 0;
+    pointer-events: none;
+    z-index: 9999;
+    transition: transform 0.1s ease;
+  }
+  .cursor-follower {
+    width: 36px; height: 36px;
+    border: 1px solid var(--gold);
+    border-radius: 50%;
+    position: fixed;
+    top: 0; left: 0;
+    pointer-events: none;
+    z-index: 9998;
+    transition: all 0.15s ease;
+    opacity: 0.6;
+  }
+
+  /* ─── NAVIGATION ─── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    z-index: 1000;
+    padding: 28px 60px;
+    display: flex; align-items: center; justify-content: space-between;
+    transition: all 0.5s ease;
+  }
+  nav.scrolled {
+    background: rgba(248,246,241,0.96);
+    backdrop-filter: blur(20px);
+    padding: 18px 60px;
+    box-shadow: 0 1px 0 rgba(111,127,95,0.15);
+  }
+  .nav-logo {
+    display: flex; align-items: center; gap: 12px;
+    text-decoration: none;
+  }
+  .nav-logo-img {
+    height: 48px; width: auto;
+    filter: brightness(1);
+  }
+  .nav-links {
+    display: flex; align-items: center; gap: 48px;
+    list-style: none;
+  }
+  .nav-links a {
+    text-decoration: none;
+    color: var(--charcoal);
+    font-size: 0.8rem;
+    font-weight: 300;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    position: relative;
+    transition: color 0.3s;
+  }
+  .nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: -4px; left: 0; right: 100%;
+    height: 1px;
+    background: var(--gold);
+    transition: right 0.4s ease;
+  }
+  .nav-links a:hover { color: var(--gold); }
+  .nav-links a:hover::after { right: 0; }
+  .btn-join {
+    background: var(--sage);
+    color: var(--white) !important;
+    padding: 12px 28px;
+    border-radius: 40px;
+    letter-spacing: 0.15em;
+    font-size: 0.75rem !important;
+    transition: all 0.3s ease !important;
+    box-shadow: 0 4px 20px rgba(111,127,95,0.3);
+  }
+  .btn-join:hover {
+    background: var(--sage-dark) !important;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(111,127,95,0.4) !important;
+  }
+  .btn-join::after { display: none !important; }
+  .hamburger {
+    display: none; flex-direction: column; gap: 5px; cursor: pointer;
+    background: none; border: none;
+  }
+  .hamburger span {
+    display: block; width: 26px; height: 1.5px; background: var(--charcoal); transition: all 0.3s;
+  }
+
+  /* ─── PAGE SECTIONS ─── */
+  .page { display: none; }
+  .page.active { display: block; }
+
+  /* ─── HERO ─── */
+  #hero {
+    height: 100vh; min-height: 700px;
+    position: relative;
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background: linear-gradient(135deg, #2a3020 0%, #4a5a3a 40%, #6F7F5F 100%);
+  }
+  .hero-bg::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 60% 50%, rgba(179,139,89,0.2) 0%, transparent 70%);
+  }
+  .hero-pattern {
+    position: absolute; inset: 0;
+    background-image: 
+      radial-gradient(circle at 20% 80%, rgba(248,246,241,0.03) 0%, transparent 50%),
+      radial-gradient(circle at 80% 20%, rgba(248,246,241,0.05) 0%, transparent 50%);
+  }
+  .hero-content {
+    position: relative; z-index: 2;
+    text-align: center;
+    padding: 0 40px;
+    max-width: 900px;
+  }
+  .hero-eyebrow {
+    display: inline-block;
+    font-size: 0.7rem;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--gold-light);
+    margin-bottom: 32px;
+    font-weight: 300;
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeUp 1s ease 0.3s forwards;
+  }
+  .hero-heading {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 7vw, 6.5rem);
+    font-weight: 400;
+    color: var(--ivory);
+    line-height: 1.1;
+    margin-bottom: 28px;
+    opacity: 0;
+    transform: translateY(30px);
+    animation: fadeUp 1.2s ease 0.5s forwards;
+  }
+  .hero-heading em {
+    font-style: italic;
+    color: var(--gold-light);
+  }
+  .hero-sub {
+    font-size: clamp(0.9rem, 1.5vw, 1.05rem);
+    color: rgba(248,246,241,0.65);
+    font-weight: 200;
+    letter-spacing: 0.08em;
+    line-height: 1.8;
+    max-width: 560px;
+    margin: 0 auto 48px;
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeUp 1s ease 0.8s forwards;
+  }
+  .hero-btn {
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeUp 1s ease 1.1s forwards;
+  }
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: 12px;
+    background: transparent;
+    border: 1px solid var(--gold-light);
+    color: var(--gold-light);
+    padding: 16px 44px;
+    border-radius: 50px;
+    font-size: 0.8rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.4s ease;
+    font-family: 'Jost', sans-serif;
+    font-weight: 300;
+  }
+  .btn-primary:hover {
+    background: var(--gold);
+    border-color: var(--gold);
+    color: var(--ivory);
+    transform: translateY(-3px);
+    box-shadow: 0 12px 40px rgba(179,139,89,0.35);
+  }
+  .btn-primary .arrow {
+    width: 16px; height: 16px;
+    border-top: 1px solid currentColor;
+    border-right: 1px solid currentColor;
+    transform: rotate(45deg);
+    flex-shrink: 0;
+    transition: transform 0.3s;
+  }
+  .btn-primary:hover .arrow { transform: rotate(45deg) translate(3px, -3px); }
+  .hero-scroll {
+    position: absolute;
+    bottom: 40px; left: 50%;
+    transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center; gap: 10px;
+    color: rgba(248,246,241,0.4);
+    font-size: 0.65rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    opacity: 0;
+    animation: fadeUp 1s ease 1.5s forwards;
+  }
+  .scroll-line {
+    width: 1px; height: 50px;
+    background: linear-gradient(to bottom, rgba(248,246,241,0.4), transparent);
+    animation: scrollPulse 2s ease infinite;
+  }
+  @keyframes scrollPulse {
+    0%, 100% { opacity: 0.4; transform: scaleY(1); }
+    50% { opacity: 1; transform: scaleY(1.2); }
+  }
+
+  @keyframes fadeUp {
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ─── SPLIT SECTION ─── */
+  .split-section {
+    padding: 140px 60px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+    max-width: 1400px;
+    margin: 0 auto;
+    position: relative;
+  }
+  .split-img-wrap {
+    position: relative;
+  }
+  .split-img-wrap::before {
+    content: '';
+    position: absolute;
+    top: -20px; left: -20px; right: 20px; bottom: 20px;
+    border: 1px solid var(--sage);
+    opacity: 0.3;
+    z-index: 0;
+  }
+  .split-img {
+    width: 100%; aspect-ratio: 4/5;
+    object-fit: cover;
+    position: relative; z-index: 1;
+    display: block;
+    background: linear-gradient(160deg, #8a9b7a 0%, #5a6a4c 50%, #3a4a2c 100%);
+  }
+  .split-img-placeholder {
+    width: 100%; aspect-ratio: 4/5;
+    background: linear-gradient(160deg, #c5d0ba 0%, #8a9b7a 50%, #5a6a4c 100%);
+    position: relative; z-index: 1;
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+  }
+  .split-img-placeholder::after {
+    content: '🌿';
+    font-size: 80px;
+    opacity: 0.3;
+  }
+  .split-text { padding-left: 20px; }
+  .section-tag {
+    display: inline-block;
+    font-size: 0.65rem;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 24px;
+    font-weight: 400;
+  }
+  .section-heading {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    font-weight: 400;
+    line-height: 1.2;
+    color: var(--charcoal);
+    margin-bottom: 28px;
+  }
+  .section-heading em {
+    font-style: italic;
+    color: var(--sage);
+  }
+  .section-body {
+    font-size: 0.95rem;
+    line-height: 2;
+    color: var(--charcoal-light);
+    font-weight: 300;
+    max-width: 480px;
+  }
+  .divider {
+    width: 48px; height: 1px;
+    background: var(--gold);
+    margin: 36px 0;
+  }
+
+  /* ─── FEATURES ─── */
+  .features-section {
+    padding: 120px 60px;
+    background: var(--charcoal);
+    position: relative;
+    overflow: hidden;
+  }
+  .features-section::before {
+    content: 'SOUL';
+    position: absolute;
+    right: -40px; top: 50%;
+    transform: translateY(-50%);
+    font-family: 'Playfair Display', serif;
+    font-size: 30vw;
+    font-weight: 700;
+    color: rgba(255,255,255,0.02);
+    line-height: 1;
+    pointer-events: none;
+  }
+  .features-header {
+    text-align: center;
+    margin-bottom: 80px;
+    position: relative; z-index: 1;
+  }
+  .features-header .section-tag { color: var(--gold-light); }
+  .features-header .section-heading { color: var(--ivory); }
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+    max-width: 1200px;
+    margin: 0 auto;
+    position: relative; z-index: 1;
+  }
+  .feature-card {
+    background: rgba(248,246,241,0.04);
+    border: 1px solid rgba(248,246,241,0.08);
+    padding: 48px 36px;
+    position: relative;
+    transition: all 0.5s ease;
+    overflow: hidden;
+  }
+  .feature-card::before {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 100%;
+    height: 2px;
+    background: var(--gold);
+    transition: right 0.5s ease;
+  }
+  .feature-card:hover::before { right: 0; }
+  .feature-card:hover {
+    background: rgba(248,246,241,0.07);
+    transform: translateY(-8px);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+  }
+  .feature-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 3.5rem;
+    color: rgba(179,139,89,0.15);
+    line-height: 1;
+    margin-bottom: 24px;
+    font-weight: 700;
+  }
+  .feature-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem;
+    color: var(--ivory);
+    font-weight: 400;
+    margin-bottom: 16px;
+  }
+  .feature-desc {
+    font-size: 0.85rem;
+    color: rgba(248,246,241,0.5);
+    line-height: 1.9;
+    font-weight: 300;
+  }
+
+  /* ─── FULL WIDTH BANNER ─── */
+  .banner-section {
+    height: 60vh; min-height: 400px;
+    position: relative;
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+  }
+  .banner-bg {
+    position: absolute; inset: 0;
+    background: linear-gradient(160deg, #8a9b7a 0%, #6F7F5F 40%, #4a5a3a 100%);
+  }
+  .banner-bg::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at center, rgba(179,139,89,0.25), transparent 70%);
+  }
+  .banner-text {
+    position: relative; z-index: 1;
+    text-align: center;
+    padding: 0 40px;
+  }
+  .banner-text h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.5rem, 6vw, 5rem);
+    color: var(--ivory);
+    font-weight: 400;
+    font-style: italic;
+    line-height: 1.2;
+  }
+  .banner-text p {
+    margin-top: 20px;
+    font-size: 0.85rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: rgba(248,246,241,0.6);
+    font-weight: 300;
+  }
+
+  /* ─── CTA SECTION ─── */
+  .cta-section {
+    padding: 140px 60px;
+    background: var(--sage);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .cta-section::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 30% 50%, rgba(248,246,241,0.08), transparent 60%);
+  }
+  .cta-section .section-tag { color: rgba(248,246,241,0.6); }
+  .cta-section h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4.5vw, 3.8rem);
+    color: var(--ivory);
+    font-weight: 400;
+    margin-bottom: 24px;
+    position: relative; z-index: 1;
+  }
+  .cta-section p {
+    color: rgba(248,246,241,0.7);
+    font-size: 0.95rem;
+    font-weight: 300;
+    line-height: 1.9;
+    max-width: 480px;
+    margin: 0 auto 48px;
+    position: relative; z-index: 1;
+  }
+  .btn-ivory {
+    display: inline-flex; align-items: center; gap: 12px;
+    background: var(--ivory);
+    border: 1px solid var(--ivory);
+    color: var(--sage-dark);
+    padding: 16px 44px;
+    border-radius: 50px;
+    font-size: 0.8rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.4s ease;
+    font-family: 'Jost', sans-serif;
+    font-weight: 400;
+    position: relative; z-index: 1;
+  }
+  .btn-ivory:hover {
+    background: transparent;
+    color: var(--ivory);
+    transform: translateY(-3px);
+    box-shadow: 0 12px 40px rgba(0,0,0,0.2);
+  }
+
+  /* ─── ABOUT PAGE ─── */
+  .about-hero {
+    padding: 200px 60px 120px;
+    max-width: 1300px;
+    margin: 0 auto;
+    position: relative;
+  }
+  .about-watermark {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    font-family: 'Playfair Display', serif;
+    font-size: 20vw;
+    color: rgba(111,127,95,0.04);
+    font-weight: 700;
+    pointer-events: none;
+    letter-spacing: 0.1em;
+    white-space: nowrap;
+  }
+  .about-label {
+    font-size: 0.65rem;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 24px;
+    display: block;
+  }
+  .about-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 8vw, 7rem);
+    font-weight: 400;
+    line-height: 1.05;
+    color: var(--charcoal);
+    max-width: 700px;
+  }
+  .about-title em { font-style: italic; color: var(--sage); }
+  .about-body-wrap {
+    max-width: 1300px;
+    margin: 0 auto;
+    padding: 0 60px 120px;
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 80px;
+    align-items: start;
+  }
+  .about-sidebar {
+    padding-top: 8px;
+  }
+  .about-sidebar .divider { margin-bottom: 28px; }
+  .about-sidebar p {
+    font-size: 0.8rem;
+    color: var(--charcoal-light);
+    font-weight: 300;
+    letter-spacing: 0.1em;
+    line-height: 2;
+  }
+  .about-main p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.2rem, 2vw, 1.6rem);
+    line-height: 1.8;
+    color: var(--charcoal);
+    font-weight: 300;
+    margin-bottom: 32px;
+  }
+  .about-values {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--ivory-dark);
+    margin: 80px 0 0;
+    max-width: 1300px;
+    padding: 0 60px 120px;
+    margin: 0 auto;
+    padding: 0 60px 120px;
+  }
+  .value-item {
+    background: var(--ivory);
+    padding: 60px 48px;
+    position: relative;
+  }
+  .value-item::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 48px; right: 48px;
+    height: 1px;
+    background: var(--ivory-dark);
+  }
+  .value-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 4rem;
+    color: rgba(111,127,95,0.12);
+    font-weight: 700;
+    margin-bottom: 20px;
+    line-height: 1;
+  }
+  .value-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    color: var(--charcoal);
+    margin-bottom: 16px;
+    font-weight: 400;
+  }
+  .value-desc {
+    font-size: 0.85rem;
+    color: var(--charcoal-light);
+    line-height: 1.9;
+    font-weight: 300;
+  }
+
+  /* ─── SERVICES PAGE ─── */
+  .services-hero {
+    padding: 200px 60px 80px;
+    max-width: 1300px;
+    margin: 0 auto;
+    text-align: center;
+  }
+  .services-hero .section-tag { margin-bottom: 16px; }
+  .services-hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 7vw, 6rem);
+    font-weight: 400;
+    color: var(--charcoal);
+    line-height: 1.1;
+  }
+  .services-hero h1 em { font-style: italic; color: var(--sage); }
+  .services-list {
+    max-width: 1300px;
+    margin: 0 auto;
+    padding: 40px 60px 120px;
+  }
+  .service-item {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    border-top: 1px solid var(--ivory-dark);
+    align-items: stretch;
+    overflow: hidden;
+  }
+  .service-item:last-child { border-bottom: 1px solid var(--ivory-dark); }
+  .service-img {
+    aspect-ratio: 16/10;
+    overflow: hidden;
+    position: relative;
+  }
+  .service-img-inner {
+    width: 100%; height: 100%;
+    transition: transform 0.8s ease;
+  }
+  .service-item:hover .service-img-inner { transform: scale(1.05); }
+  .service-img-placeholder {
+    width: 100%; height: 100%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 64px;
+  }
+  .s1 { background: linear-gradient(135deg, #c5d0ba, #8a9b7a); }
+  .s2 { background: linear-gradient(135deg, #d4c4a8, #b39070); }
+  .s3 { background: linear-gradient(135deg, #a8b89d, #6F7F5F); }
+  .s4 { background: linear-gradient(135deg, #d8cfc0, #b0a090); }
+  .service-content {
+    padding: 60px 64px;
+    display: flex; flex-direction: column; justify-content: center;
+  }
+  .service-item:nth-child(even) .service-img { order: 2; }
+  .service-item:nth-child(even) .service-content { order: 1; }
+  .service-tag {
+    font-size: 0.65rem;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 20px;
+  }
+  .service-name {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 3vw, 2.4rem);
+    color: var(--charcoal);
+    font-weight: 400;
+    margin-bottom: 20px;
+    line-height: 1.2;
+  }
+  .service-desc {
+    font-size: 0.9rem;
+    color: var(--charcoal-light);
+    line-height: 2;
+    font-weight: 300;
+    max-width: 400px;
+  }
+
+  /* ─── CONTACT PAGE ─── */
+  .contact-hero {
+    padding: 200px 60px 80px;
+    max-width: 1300px;
+    margin: 0 auto;
+  }
+  .contact-hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 7vw, 6rem);
+    font-weight: 400;
+    color: var(--charcoal);
+    line-height: 1.05;
+  }
+  .contact-hero h1 em { font-style: italic; color: var(--sage); }
+  .contact-grid {
+    max-width: 1300px;
+    margin: 0 auto;
+    padding: 0 60px 120px;
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    gap: 80px;
+  }
+  .contact-info h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    color: var(--charcoal);
+    margin-bottom: 32px;
+    font-weight: 400;
+  }
+  .contact-detail {
+    margin-bottom: 36px;
+  }
+  .contact-detail-label {
+    font-size: 0.65rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 10px;
+    display: block;
+  }
+  .contact-detail p, .contact-detail a {
+    font-size: 0.9rem;
+    color: var(--charcoal-light);
+    font-weight: 300;
+    line-height: 1.8;
+    text-decoration: none;
+  }
+  .contact-detail a:hover { color: var(--sage); }
+  .contact-form-wrap {
+    background: rgba(248,246,241,0.8);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(111,127,95,0.15);
+    padding: 56px 48px;
+    position: relative;
+  }
+  .contact-form-wrap::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 60px; height: 60px;
+    border-top: 2px solid var(--gold);
+    border-left: 2px solid var(--gold);
+  }
+  .contact-form-wrap::after {
+    content: '';
+    position: absolute;
+    bottom: 0; right: 0;
+    width: 60px; height: 60px;
+    border-bottom: 2px solid var(--gold);
+    border-right: 2px solid var(--gold);
+  }
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+  .form-group {
+    margin-bottom: 24px;
+  }
+  .form-group label {
+    display: block;
+    font-size: 0.65rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--charcoal-light);
+    margin-bottom: 10px;
+    font-weight: 400;
+  }
+  .form-group input,
+  .form-group textarea,
+  .form-group select {
+    width: 100%;
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid rgba(30,30,30,0.2);
+    padding: 12px 0;
+    font-family: 'Jost', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 300;
+    color: var(--charcoal);
+    outline: none;
+    transition: border-color 0.3s;
+    appearance: none;
+  }
+  .form-group input:focus,
+  .form-group textarea:focus {
+    border-bottom-color: var(--sage);
+  }
+  .form-group textarea {
+    height: 100px;
+    resize: none;
+  }
+  .btn-submit {
+    width: 100%;
+    background: var(--sage);
+    color: var(--ivory);
+    border: none;
+    padding: 18px;
+    font-family: 'Jost', sans-serif;
+    font-size: 0.8rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.4s;
+    font-weight: 400;
+    margin-top: 12px;
+  }
+  .btn-submit:hover {
+    background: var(--sage-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(111,127,95,0.3);
+  }
+  .map-wrap {
+    max-width: 1300px;
+    margin: 0 auto;
+    padding: 0 60px 120px;
+  }
+  .map-label {
+    font-size: 0.65rem;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 24px;
+    display: block;
+  }
+  .map-container {
+    height: 400px;
+    background: linear-gradient(135deg, #c5d0ba, #8a9b7a);
+    position: relative;
+    overflow: hidden;
+  }
+  .map-container iframe {
+    width: 100%; height: 100%; border: none;
+  }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: var(--charcoal);
+    padding: 80px 60px 40px;
+  }
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 60px;
+    margin-bottom: 60px;
+    max-width: 1300px;
+    margin: 0 auto 60px;
+  }
+  .footer-brand p {
+    font-size: 0.85rem;
+    color: rgba(248,246,241,0.4);
+    font-weight: 300;
+    line-height: 1.9;
+    max-width: 340px;
+    margin-top: 20px;
+  }
+  .footer-logo-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    color: var(--ivory);
+    font-weight: 400;
+  }
+  .footer-logo-text span { color: var(--gold); font-style: italic; }
+  .footer-col h4 {
+    font-size: 0.65rem;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 24px;
+    font-weight: 400;
+  }
+  .footer-col ul { list-style: none; }
+  .footer-col ul li { margin-bottom: 12px; }
+  .footer-col ul li a {
+    text-decoration: none;
+    color: rgba(248,246,241,0.5);
+    font-size: 0.85rem;
+    font-weight: 300;
+    transition: color 0.3s;
+    cursor: pointer;
+  }
+  .footer-col ul li a:hover { color: var(--ivory); }
+  .footer-bottom {
+    border-top: 1px solid rgba(248,246,241,0.06);
+    padding-top: 32px;
+    display: flex; align-items: center; justify-content: space-between;
+    max-width: 1300px;
+    margin: 0 auto;
+  }
+  .footer-bottom p {
+    font-size: 0.75rem;
+    color: rgba(248,246,241,0.25);
+    font-weight: 300;
+    letter-spacing: 0.1em;
+  }
+
+  /* ─── SCROLL REVEAL ─── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.9s ease, transform 0.9s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .reveal-left {
+    opacity: 0;
+    transform: translateX(-40px);
+    transition: opacity 0.9s ease, transform 0.9s ease;
+  }
+  .reveal-left.visible {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  .reveal-right {
+    opacity: 0;
+    transform: translateX(40px);
+    transition: opacity 0.9s ease, transform 0.9s ease;
+  }
+  .reveal-right.visible {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  .delay-1 { transition-delay: 0.1s; }
+  .delay-2 { transition-delay: 0.2s; }
+  .delay-3 { transition-delay: 0.3s; }
+  .delay-4 { transition-delay: 0.4s; }
+
+  /* ─── MOBILE NAV ─── */
+  .mobile-menu {
+    display: none;
+    position: fixed; inset: 0;
+    background: var(--charcoal);
+    z-index: 999;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 40px;
+  }
+  .mobile-menu.open { display: flex; }
+  .mobile-menu a {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem;
+    color: var(--ivory);
+    text-decoration: none;
+    font-weight: 400;
+    transition: color 0.3s;
+  }
+  .mobile-menu a:hover { color: var(--gold); }
+  .close-menu {
+    position: absolute; top: 30px; right: 40px;
+    background: none; border: none;
+    color: var(--ivory); font-size: 2rem;
+    cursor: pointer;
+  }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 900px) {
+    nav { padding: 20px 30px; }
+    nav.scrolled { padding: 14px 30px; }
+    .nav-links { display: none; }
+    .hamburger { display: flex; }
+
+    .split-section { grid-template-columns: 1fr; padding: 80px 30px; gap: 40px; }
+    .split-text { padding-left: 0; }
+    .features-grid { grid-template-columns: 1fr 1fr; }
+    .features-section { padding: 80px 30px; }
+    .cta-section { padding: 80px 30px; }
+    .banner-section { height: 50vh; }
+
+    .about-hero { padding: 160px 30px 60px; }
+    .about-body-wrap { grid-template-columns: 1fr; padding: 0 30px 80px; }
+    .about-values { display: block; padding: 0 30px 80px; }
+    .value-item { margin-bottom: 1px; }
+
+    .services-hero { padding: 160px 30px 60px; }
+    .services-list { padding: 20px 30px 80px; }
+    .service-item { grid-template-columns: 1fr; }
+    .service-item:nth-child(even) .service-img { order: 0; }
+    .service-item:nth-child(even) .service-content { order: 0; }
+    .service-content { padding: 40px 30px; }
+
+    .contact-hero { padding: 160px 30px 60px; }
+    .contact-grid { grid-template-columns: 1fr; padding: 0 30px 80px; gap: 60px; }
+    .map-wrap { padding: 0 30px 80px; }
+    .form-row { grid-template-columns: 1fr; }
+
+    footer { padding: 60px 30px 30px; }
+    .footer-grid { grid-template-columns: 1fr; gap: 40px; }
+    .footer-bottom { flex-direction: column; gap: 12px; text-align: center; }
+  }
+
+  /* Success message */
+  .success-msg {
+    display: none;
+    text-align: center;
+    padding: 20px;
+    color: var(--sage);
+    font-size: 0.9rem;
+    font-weight: 300;
+    letter-spacing: 0.1em;
+  }
+</style>
+</head>
+<body>
+
+<!-- Custom Cursor -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-follower" id="cursorFollower"></div>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobileMenu">
+  <button class="close-menu" id="closeMenu">✕</button>
+  <a href="#" onclick="navigate('home');closeMobile()">Home</a>
+  <a href="#" onclick="navigate('about');closeMobile()">About</a>
+  <a href="#" onclick="navigate('services');closeMobile()">Services</a>
+  <a href="#" onclick="navigate('contact');closeMobile()">Contact</a>
+  <a href="#" onclick="navigate('contact');closeMobile()" style="color: var(--gold)">Join Now</a>
+</div>
+
+<!-- Navigation -->
+<nav id="navbar">
+  <a href="#" class="nav-logo" onclick="navigate('home')">
+    <img src="/mnt/user-data/uploads/2024-08-14.webp" alt="Pilates for Soul" class="nav-logo-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='block'">
+    <span style="display:none; font-family:'Playfair Display',serif; font-size:1.2rem; color:var(--sage)">Pilates <em style="color:var(--gold)">for</em> Soul</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#" onclick="navigate('home')">Home</a></li>
+    <li><a href="#" onclick="navigate('about')">About</a></li>
+    <li><a href="#" onclick="navigate('services')">Services</a></li>
+    <li><a href="#" onclick="navigate('contact')">Contact</a></li>
+    <li><a href="#" onclick="navigate('contact')" class="btn-join">Join Now</a></li>
+  </ul>
+  <button class="hamburger" id="hamburger" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- ════════════════ HOME PAGE ════════════════ -->
+<div class="page active" id="page-home">
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-pattern"></div>
+    <div class="hero-content">
+      <span class="hero-eyebrow">Boutique Pilates Studio · Ahmedabad</span>
+      <h1 class="hero-heading">Move with <em>Grace.</em><br>Strengthen with Intention.</h1>
+      <p class="hero-sub">A boutique Pilates experience designed for balance, strength, and mindful living.</p>
+      <div class="hero-btn">
+        <a href="#" class="btn-primary" onclick="navigate('contact')">
+          Begin Your Journey
+          <span class="arrow"></span>
+        </a>
+      </div>
+    </div>
+    <div class="hero-scroll">
+      <div class="scroll-line"></div>
+      <span>Scroll</span>
+    </div>
+  </section>
+
+  <!-- SPLIT SECTION -->
+  <section style="background: var(--ivory); padding: 20px 0;">
+    <div class="split-section">
+      <div class="split-img-wrap reveal-left">
+        <div class="split-img-placeholder">
+          <svg width="120" height="160" viewBox="0 0 120 160" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <ellipse cx="60" cy="30" rx="20" ry="20" fill="rgba(179,139,89,0.4)"/>
+            <path d="M60 50 Q40 80 30 120 Q50 110 60 100 Q70 110 90 120 Q80 80 60 50Z" fill="rgba(111,127,95,0.4)"/>
+            <path d="M45 80 Q25 70 15 85" stroke="rgba(179,139,89,0.5)" stroke-width="3" stroke-linecap="round"/>
+            <path d="M75 80 Q95 70 105 85" stroke="rgba(179,139,89,0.5)" stroke-width="3" stroke-linecap="round"/>
+          </svg>
+        </div>
+      </div>
+      <div class="split-text reveal-right">
+        <span class="section-tag">Our Philosophy</span>
+        <h2 class="section-heading">Where Movement Meets <em>Mindfulness</em></h2>
+        <div class="divider"></div>
+        <p class="section-body">Pilates for Soul offers a refined studio environment focused on alignment, precision, and transformation. Every session is designed to reconnect you with your body in a calm, elegant space where your wellness journey becomes a deeply personal ritual.</p>
+        <br><br>
+        <a href="#" class="btn-primary" onclick="navigate('about')" style="border-color: var(--sage); color: var(--sage);">
+          Discover Our Story
+          <span class="arrow" style="border-color: var(--sage);"></span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section class="features-section">
+    <div class="features-header reveal">
+      <span class="section-tag">Why Choose Us</span>
+      <h2 class="section-heading">A Studio Like No Other</h2>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card reveal delay-1">
+        <div class="feature-num">01</div>
+        <div class="feature-title">Small Batch Sessions</div>
+        <p class="feature-desc">Intimate class sizes ensure personalized attention, allowing your instructor to focus on your unique form and progress.</p>
+      </div>
+      <div class="feature-card reveal delay-2">
+        <div class="feature-num">02</div>
+        <div class="feature-title">Expert Instruction</div>
+        <p class="feature-desc">Our certified instructors bring years of practice and a deep passion for guiding each student toward their highest potential.</p>
+      </div>
+      <div class="feature-card reveal delay-3">
+        <div class="feature-num">03</div>
+        <div class="feature-title">Premium Equipment</div>
+        <p class="feature-desc">World-class reformers and apparatus maintained to the highest standards for a truly premium practice experience.</p>
+      </div>
+      <div class="feature-card reveal delay-4">
+        <div class="feature-num">04</div>
+        <div class="feature-title">Personalized Programs</div>
+        <p class="feature-desc">Custom movement plans crafted specifically for your body, goals, and lifestyle — because your journey is uniquely yours.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- BANNER -->
+  <section class="banner-section">
+    <div class="banner-bg"></div>
+    <div class="banner-text reveal">
+      <h2>Elevate Your Wellness Journey</h2>
+      <p>Ahmedabad · Thaltej · Est. 2024</p>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-section">
+    <span class="section-tag reveal">Start Today</span>
+    <h2 class="reveal">Begin Your<br><em>Transformation</em> Today</h2>
+    <p class="reveal">Take the first step toward a stronger, more aligned version of yourself. Your soul is ready — and so are we.</p>
+    <a href="#" class="btn-ivory reveal" onclick="navigate('contact')">Join Now</a>
+  </section>
+
+</div>
+
+<!-- ════════════════ ABOUT PAGE ════════════════ -->
+<div class="page" id="page-about">
+  <div style="background: var(--ivory); position: relative; overflow: hidden;">
+    <div class="about-hero">
+      <div class="about-watermark">BALANCE</div>
+      <span class="about-label reveal">Our Story</span>
+      <h1 class="about-title reveal">About<br><em>Pilates</em><br>for Soul</h1>
+    </div>
+    <div class="about-body-wrap">
+      <div class="about-sidebar reveal-left">
+        <div class="divider"></div>
+        <p>Founded in Ahmedabad</p>
+        <br>
+        <p>A sanctuary<br>for conscious movement<br>and mindful living</p>
+        <br>
+        <p>Every body.<br>Every journey.<br>Every soul.</p>
+      </div>
+      <div class="about-main reveal-right">
+        <p>Pilates for Soul was created as a sanctuary for movement. We believe Pilates is more than exercise — it is alignment, awareness, and strength rooted in intention.</p>
+        <p>Our studio was born from a simple belief: that every person deserves access to a movement practice that honours both the physical body and the inner self. Here, in our carefully curated space, every session is an invitation to slow down, listen, and reconnect.</p>
+        <p>We blend classical Pilates methodology with a deeply modern understanding of wellness — creating an experience that is as nourishing for the mind as it is transformative for the body.</p>
+      </div>
+    </div>
+  </div>
+
+  <div style="background: var(--ivory-dark);">
+    <div style="max-width:1300px; margin: 0 auto; padding: 100px 60px;">
+      <div style="display: grid; grid-template-columns: repeat(3,1fr); gap: 1px; background: rgba(111,127,95,0.1);">
+        <div class="value-item reveal delay-1">
+          <div class="value-num">01</div>
+          <div class="value-title">Alignment</div>
+          <p class="value-desc">Every movement begins with proper alignment. We guide you to understand your body's natural patterns and release what no longer serves you.</p>
+        </div>
+        <div class="value-item reveal delay-2">
+          <div class="value-num">02</div>
+          <div class="value-title">Awareness</div>
+          <p class="value-desc">True transformation begins with awareness. Our instructors cultivate a deep mind-body connection in every session.</p>
+        </div>
+        <div class="value-item reveal delay-3">
+          <div class="value-num">03</div>
+          <div class="value-title">Intention</div>
+          <p class="value-desc">We move with purpose. Each class is thoughtfully sequenced to build strength, flexibility, and inner balance simultaneously.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section class="cta-section">
+    <span class="section-tag reveal">Join Us</span>
+    <h2 class="reveal">Ready to Begin<br>Your <em>Journey?</em></h2>
+    <p class="reveal">Step into our studio and discover what Pilates for Soul can do for you.</p>
+    <a href="#" class="btn-ivory reveal" onclick="navigate('contact')">Get in Touch</a>
+  </section>
+</div>
+
+<!-- ════════════════ SERVICES PAGE ════════════════ -->
+<div class="page" id="page-services">
+  <section class="services-hero">
+    <span class="section-tag reveal">What We Offer</span>
+    <h1 class="reveal">Our <em>Services</em></h1>
+  </section>
+  <div class="services-list">
+
+    <div class="service-item">
+      <div class="service-img reveal-left">
+        <div class="service-img-inner s1 service-img-placeholder">🤸</div>
+      </div>
+      <div class="service-content reveal-right">
+        <div class="service-tag">One-on-One</div>
+        <h3 class="service-name">Private Pilates</h3>
+        <p class="service-desc">An exclusively tailored session crafted entirely around your body, goals, and pace. Complete individual attention from our expert instructors in a serene, private setting.</p>
+        <div class="divider" style="margin-top: 28px;"></div>
+      </div>
+    </div>
+
+    <div class="service-item">
+      <div class="service-img reveal-right">
+        <div class="service-img-inner s2 service-img-placeholder">🧘</div>
+      </div>
+      <div class="service-content reveal-left">
+        <div class="service-tag">Community</div>
+        <h3 class="service-name">Group Pilates</h3>
+        <p class="service-desc">Connect and move together. Our small-group sessions foster community while maintaining the intimacy needed for meaningful progress and personalized guidance.</p>
+        <div class="divider" style="margin-top: 28px;"></div>
+      </div>
+    </div>
+
+    <div class="service-item">
+      <div class="service-img reveal-left">
+        <div class="service-img-inner s3 service-img-placeholder">⚙️</div>
+      </div>
+      <div class="service-content reveal-right">
+        <div class="service-tag">Equipment-Based</div>
+        <h3 class="service-name">Reformer Sessions</h3>
+        <p class="service-desc">Experience the transformative power of Pilates on our premium reformer equipment. A full-body practice that builds deep core strength, flexibility, and elegant posture.</p>
+        <div class="divider" style="margin-top: 28px;"></div>
+      </div>
+    </div>
+
+    <div class="service-item">
+      <div class="service-img reveal-right">
+        <div class="service-img-inner s4 service-img-placeholder">🌱</div>
+      </div>
+      <div class="service-content reveal-left">
+        <div class="service-tag">For Beginners</div>
+        <h3 class="service-name">Beginner Foundations</h3>
+        <p class="service-desc">Your Pilates journey begins here. A welcoming introduction to the principles, breath, and fundamental movements that will form the bedrock of your lifelong practice.</p>
+        <div class="divider" style="margin-top: 28px;"></div>
+      </div>
+    </div>
+
+  </div>
+
+  <section class="cta-section">
+    <span class="section-tag reveal">Your Journey Awaits</span>
+    <h2 class="reveal">Find Your<br>Perfect <em>Practice</em></h2>
+    <p class="reveal">Not sure where to start? Our team will guide you to the session that's right for your body and goals.</p>
+    <a href="#" class="btn-ivory reveal" onclick="navigate('contact')">Book a Consultation</a>
+  </section>
+</div>
+
+<!-- ════════════════ CONTACT PAGE ════════════════ -->
+<div class="page" id="page-contact">
+  <div class="contact-hero">
+    <span class="about-label reveal">Get in Touch</span>
+    <h1 class="reveal">Let's Begin<br>Your <em>Journey</em></h1>
+  </div>
+  <div class="contact-grid">
+    <div class="contact-info reveal-left">
+      <h3>We'd love to hear from you</h3>
+      <div class="divider"></div>
+      <div class="contact-detail">
+        <span class="contact-detail-label">Phone</span>
+        <a href="tel:+917990038811">+91 7990038811</a>
+      </div>
+      <div class="contact-detail">
+        <span class="contact-detail-label">Studio Address</span>
+        <p>Times Square 2, A 702<br>Near Maple County Road<br>Opposite Naturals Ice Cream<br>Thaltej, Ahmedabad 380052</p>
+      </div>
+      <div class="contact-detail">
+        <span class="contact-detail-label">Studio Hours</span>
+        <p>Monday – Saturday<br>6:00 AM – 8:00 PM</p>
+      </div>
+      <div class="contact-detail">
+        <span class="contact-detail-label">Follow Us</span>
+        <a href="#">@pilatesforsoul</a>
+      </div>
+    </div>
+    <div class="contact-form-wrap reveal-right">
+      <form id="contactForm" onsubmit="handleSubmit(event)">
+        <div class="form-row">
+          <div class="form-group">
+            <label>First Name</label>
+            <input type="text" placeholder="Your first name" required>
+          </div>
+          <div class="form-group">
+            <label>Last Name</label>
+            <input type="text" placeholder="Your last name" required>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" placeholder="your@email.com" required>
+        </div>
+        <div class="form-group">
+          <label>Phone Number</label>
+          <input type="tel" placeholder="+91 XXXXX XXXXX">
+        </div>
+        <div class="form-group">
+          <label>Interested In</label>
+          <select>
+            <option value="">Select a service</option>
+            <option>Private Pilates</option>
+            <option>Group Pilates</option>
+            <option>Reformer Sessions</option>
+            <option>Beginner Foundations</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Message</label>
+          <textarea placeholder="Tell us about your wellness goals..."></textarea>
+        </div>
+        <button type="submit" class="btn-submit">Send Message</button>
+        <p class="success-msg" id="successMsg">✓ Thank you — we'll be in touch soon.</p>
+      </form>
+    </div>
+  </div>
+  <div class="map-wrap reveal">
+    <span class="map-label">Find Us</span>
+    <div class="map-container">
+      <iframe 
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3671.1!2d72.5!3d23.08!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zThaltej+Ahmedabad!5e0!3m2!1sen!2sin!4v1600000000000!5m2!1sen!2sin"
+        allowfullscreen="" loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade">
+      </iframe>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER (shown on all pages) -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="footer-logo-text">Pilates <span>for</span> Soul</div>
+      <p>A boutique Pilates studio in the heart of Ahmedabad, dedicated to refined movement, mindful living, and the transformation of body and soul.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Navigation</h4>
+      <ul>
+        <li><a onclick="navigate('home')">Home</a></li>
+        <li><a onclick="navigate('about')">About Us</a></li>
+        <li><a onclick="navigate('services')">Services</a></li>
+        <li><a onclick="navigate('contact')">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="tel:+917990038811">+91 7990038811</a></li>
+        <li><a>Thaltej, Ahmedabad</a></li>
+        <li><a>Mon–Sat: 6AM–8PM</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2024 Pilates for Soul. All rights reserved.</p>
+    <p>Designed with intention · Crafted with care</p>
+  </div>
+</footer>
+
+<script>
+  // ── Custom Cursor ──
+  const cursor = document.getElementById('cursor');
+  const follower = document.getElementById('cursorFollower');
+  let mx = 0, my = 0, fx = 0, fy = 0;
+  document.addEventListener('mousemove', e => {
+    mx = e.clientX; my = e.clientY;
+    cursor.style.left = mx - 4 + 'px';
+    cursor.style.top = my - 4 + 'px';
+  });
+  function animateFollower() {
+    fx += (mx - fx - 18) * 0.12;
+    fy += (my - fy - 18) * 0.12;
+    follower.style.left = fx + 'px';
+    follower.style.top = fy + 'px';
+    requestAnimationFrame(animateFollower);
+  }
+  animateFollower();
+
+  // ── Navigation ──
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 60);
+  });
+
+  function navigate(page) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.getElementById('page-' + page).classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    setTimeout(initReveal, 100);
+    return false;
+  }
+
+  document.getElementById('hamburger').onclick = () => {
+    document.getElementById('mobileMenu').classList.add('open');
+  };
+  document.getElementById('closeMenu').onclick = () => {
+    document.getElementById('mobileMenu').classList.remove('open');
+  };
+  function closeMobile() {
+    document.getElementById('mobileMenu').classList.remove('open');
+  }
+
+  // ── Scroll Reveal ──
+  function initReveal() {
+    const els = document.querySelectorAll('.reveal, .reveal-left, .reveal-right');
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) { e.target.classList.add('visible'); }
+      });
+    }, { threshold: 0.12 });
+    els.forEach(el => obs.observe(el));
+  }
+  initReveal();
+
+  // ── Form Submit ──
+  function handleSubmit(e) {
+    e.preventDefault();
+    document.getElementById('successMsg').style.display = 'block';
+    e.target.querySelectorAll('input, textarea, select, button').forEach(el => el.disabled = true);
+  }
+
+  // ── Parallax on hero ──
+  window.addEventListener('scroll', () => {
+    const hero = document.getElementById('hero');
+    if (hero) {
+      const pattern = hero.querySelector('.hero-pattern');
+      if (pattern) pattern.style.transform = `translateY(${window.scrollY * 0.3}px)`;
+    }
+  });
+</script>
+</body>
+</html>
